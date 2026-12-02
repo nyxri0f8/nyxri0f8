@@ -96,11 +96,7 @@ Burst HDR merge, 10-bit HLG video, live LUTs, night stacking, and portrait depth
 
 ### 道 · Tools
 
-<sub>
-
 `Python` `C / C++` `Dart · Flutter` `Kotlin` `TypeScript · React` `FastAPI` `PyTorch` `LoRA · DPO` `llama.cpp · GGUF` `ONNX` `MCP agents` `Jetson · CUDA` `ESP32` `Siemens PLC · SCADA` `Modbus` `KiCad` `Linux · systemd` `SLURM` `Docker` `PostgreSQL · pgvector` `Supabase` `Tailscale`
-
-</sub>
 
 ### 数 · Activity
 
@@ -111,7 +107,10 @@ Burst HDR merge, 10-bit HLG video, live LUTs, night stacking, and portrait depth
 
 <img src="https://raw.githubusercontent.com/nyxri0f8/nyxri0f8/output/activity.svg" width="100%" alt="activity over the last 60 days"/>
 
-<img src="https://raw.githubusercontent.com/nyxri0f8/nyxri0f8/output/github-contribution-grid-snake.svg" width="100%" alt="contribution grid"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nyxri0f8/nyxri0f8/output/github-contribution-grid-snake-dark.svg"/>
+  <img src="https://raw.githubusercontent.com/nyxri0f8/nyxri0f8/output/github-contribution-grid-snake.svg" width="100%" alt="contribution grid"/>
+</picture>
 
 <br/><br/>
 
