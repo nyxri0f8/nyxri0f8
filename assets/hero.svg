@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<defs>
+  <!-- washi paper grain -->
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="3"/>
+    <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .09 0"/>
+  </filter>
+  <!-- dry-brush edge for the lettering -->
+  <filter id="dry" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".06 .9" numOctaves="2" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".35 .05" numOctaves="3" seed="5" result="b"/>
+    <feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="bm"/>
+    <feComposite in="d" in2="bm" operator="in"/>
+  </filter>
+  <!-- ragged ink-wash mountain edge -->
+  <filter id="wash" x="-5%" y="-20%" width="110%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="4" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16"/>
+    <feGaussianBlur stdDeviation=".6"/>
+  </filter>
+  <filter id="seal" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.2" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+  <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1714" stop-opacity=".30"/><stop offset=".7" stop-color="#1a1714" stop-opacity="0"/></linearGradient>
+  <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1714" stop-opacity=".55"/><stop offset=".65" stop-color="#1a1714" stop-opacity="0"/></linearGradient>
+  <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1714" stop-opacity=".85"/><stop offset=".55" stop-color="#1a1714" stop-opacity=".05"/></linearGradient>
+  <radialGradient id="sun" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#cf3b2f"/><stop offset="1" stop-color="#ad2c22"/></radialGradient>
+  <g id="bloom">
+    <ellipse rx="5.2" ry="3.4" cy="-4.2" fill="#f6c3cd"/>
+    <ellipse rx="5.2" ry="3.4" cy="-4.2" fill="#f2b3c0" transform="rotate(72)"/>
+    <ellipse rx="5.2" ry="3.4" cy="-4.2" fill="#f6c3cd" transform="rotate(144)"/>
+    <ellipse rx="5.2" ry="3.4" cy="-4.2" fill="#efa9b8" transform="rotate(216)"/>
+    <ellipse rx="5.2" ry="3.4" cy="-4.2" fill="#f6c3cd" transform="rotate(288)"/>
+    <circle r="1.8" fill="#c2455c"/>
+  </g>
+  <path id="petal" d="M0 -6 C 4 -3 4 3 0 6 C -4 3 -4 -3 0 -6 Z" fill="#f2b3c0"/>
+</defs>
+
+<style>
+  .fade { opacity: 0; animation: fade 1.6s ease-out forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise 2.2s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .stroke { fill: none; stroke: #1a1714; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round;
+            stroke-dasharray: 600; stroke-dashoffset: 600; animation: write 1.1s cubic-bezier(.45,.05,.35,1) forwards; }
+  @keyframes write { to { stroke-dashoffset: 0; } }
+  .twig { fill: none; stroke: #2a211c; stroke-linecap: round; stroke-dasharray: 700; stroke-dashoffset: 700;
+          animation: write 2.4s ease-out forwards; }
+  .b { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop .7s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes pop { to { transform: scale(1); } }
+  .fall { animation: fall linear infinite; opacity: 0; }
+  @keyframes fall {
+    0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+    10% { opacity: .9; }
+    90% { opacity: .9; }
+    100% { transform: translate(-260px, 420px) rotate(540deg); opacity: 0; }
+  }
+  .sway { transform-origin: 1000px 60px; animation: sway 7s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-.6deg); } to { transform: rotate(.8deg); } }
+  .serif { font-family: 'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif; }
+  .mono { font-family: 'JetBrains Mono','SF Mono',Consolas,'Liberation Mono',monospace; }
+</style>
+
+<!-- paper -->
+<rect width="1000" height="440" rx="14" fill="#ece8df"/>
+<rect width="1000" height="440" rx="14" filter="url(#paper)"/>
+
+<!-- sun -->
+<circle cx="858" cy="150" r="70" fill="url(#sun)" class="fade" style="animation-delay:.2s"/>
+
+<!-- far range -->
+<g class="rise" style="animation-delay:.1s">
+  <path filter="url(#wash)" fill="url(#m1)" d="M0 210 L60 190 L120 205 L190 160 L250 185 L320 150 L390 190 L450 175 L520 200 L590 165 L650 190 L720 175 L790 200 L860 160 L930 185 L1000 170 L1000 440 L0 440 Z"/>
+</g>
+<!-- mid range (in front of the sun's lower half) -->
+<g class="rise" style="animation-delay:.5s">
+  <path filter="url(#wash)" fill="#ece8df" d="M0 300 L70 270 L140 285 L210 240 L280 265 L350 235 L420 270 L500 255 L560 280 L630 230 L700 255 L760 215 L830 250 L900 235 L1000 260 L1000 440 L0 440 Z"/>
+  <path filter="url(#wash)" fill="url(#m2)" d="M0 300 L70 270 L140 285 L210 240 L280 265 L350 235 L420 270 L500 255 L560 280 L630 230 L700 255 L760 215 L830 250 L900 235 L1000 260 L1000 440 L0 440 Z"/>
+</g>
+
+<!-- VARUN S, brush-written letter by letter -->
+<g filter="url(#dry)" transform="translate(62 0)">
+  <!-- V -->
+  <path class="stroke" style="animation-delay:1.0s" d="M0 128 L46 252 L92 128"/>
+  <!-- A -->
+  <path class="stroke" style="animation-delay:1.45s" d="M112 252 L158 128 L204 252"/>
+  <path class="stroke" style="animation-delay:1.85s;stroke-dasharray:120;stroke-dashoffset:120" d="M133 210 L183 210"/>
+  <!-- R -->
+  <path class="stroke" style="animation-delay:2.1s" d="M232 252 L232 128 L276 128 C 318 128 318 192 276 192 L232 192"/>
+  <path class="stroke" style="animation-delay:2.55s;stroke-dasharray:120;stroke-dashoffset:120" d="M272 192 L316 252"/>
+  <!-- U -->
+  <path class="stroke" style="animation-delay:2.8s" d="M344 128 L344 210 C 344 262 424 262 424 210 L424 128"/>
+  <!-- N -->
+  <path class="stroke" style="animation-delay:3.25s" d="M458 252 L458 128 L538 252 L538 128"/>
+  <!-- S -->
+  <path class="stroke" style="animation-delay:3.85s" d="M700 146 C 686 124 620 120 620 160 C 620 196 702 182 702 222 C 702 262 630 262 614 236"/>
+</g>
+
+<!-- near range with pines, in front of the letters' feet -->
+<g class="rise" style="animation-delay:.9s">
+  <path filter="url(#wash)" fill="#ece8df" d="M0 350 L90 318 L170 335 L240 305 L330 330 L420 300 L520 325 L600 310 L690 335 L780 300 L880 320 L1000 305 L1000 440 L0 440 Z"/>
+  <path filter="url(#wash)" fill="url(#m3)" d="M0 350 L90 318 L170 335 L240 305 L330 330 L420 300 L520 325 L600 310 L690 335 L780 300 L880 320 L1000 305 L1000 440 L0 440 Z"/>
+  <g fill="#1a1714" opacity=".75">
+    <path d="M226 312 l6 -22 l6 22 z M229 300 l3 -14 l3 14 z"/><path d="M246 309 l5 -17 l5 17 z"/>
+    <path d="M410 306 l6 -24 l6 24 z M413 292 l3 -14 l3 14 z"/><path d="M428 304 l4 -15 l4 15 z"/>
+    <path d="M770 306 l6 -24 l6 24 z M773 292 l3 -14 l3 14 z"/><path d="M790 304 l5 -18 l5 18 z"/>
+  </g>
+</g>
+
+<!-- sakura branch reaching in from the right -->
+<g class="sway">
+  <path class="twig" style="animation-delay:1.2s" stroke-width="13" d="M1010 40 C 950 60 905 70 860 110 C 830 136 800 140 770 150"/>
+  <path class="twig" style="animation-delay:1.9s" stroke-width="7" d="M905 74 C 890 40 860 30 830 34"/>
+  <path class="twig" style="animation-delay:2.2s" stroke-width="6" d="M870 104 C 880 140 870 170 845 192"/>
+  <path class="twig" style="animation-delay:2.5s" stroke-width="4" d="M800 142 C 785 120 760 112 735 116"/>
+  <path class="twig" style="animation-delay:2.7s" stroke-width="3.5" d="M960 52 C 965 85 950 110 930 128"/>
+  <g>
+    <use href="#bloom" class="b" style="animation-delay:2.6s" x="830" y="34"/>
+    <use href="#bloom" class="b" style="animation-delay:2.7s" x="848" y="26" transform="rotate(20 848 26)"/>
+    <use href="#bloom" class="b" style="animation-delay:2.8s" x="815" y="44"/>
+    <use href="#bloom" class="b" style="animation-delay:2.75s" x="862" y="44"/>
+    <use href="#bloom" class="b" style="animation-delay:2.9s" x="845" y="192"/>
+    <use href="#bloom" class="b" style="animation-delay:3.0s" x="860" y="176"/>
+    <use href="#bloom" class="b" style="animation-delay:3.05s" x="838" y="172"/>
+    <use href="#bloom" class="b" style="animation-delay:3.1s" x="876" y="150"/>
+    <use href="#bloom" class="b" style="animation-delay:3.2s" x="735" y="116"/>
+    <use href="#bloom" class="b" style="animation-delay:3.25s" x="752" y="104"/>
+    <use href="#bloom" class="b" style="animation-delay:3.3s" x="722" y="128"/>
+    <use href="#bloom" class="b" style="animation-delay:3.35s" x="770" y="150"/>
+    <use href="#bloom" class="b" style="animation-delay:3.4s" x="785" y="134"/>
+    <use href="#bloom" class="b" style="animation-delay:3.45s" x="930" y="128"/>
+    <use href="#bloom" class="b" style="animation-delay:3.5s" x="945" y="110"/>
+    <use href="#bloom" class="b" style="animation-delay:3.55s" x="918" y="140"/>
+    <use href="#bloom" class="b" style="animation-delay:3.6s" x="890" y="86"/>
+    <use href="#bloom" class="b" style="animation-delay:3.65s" x="905" y="66"/>
+    <use href="#bloom" class="b" style="animation-delay:3.7s" x="980" y="62"/>
+    <use href="#bloom" class="b" style="animation-delay:3.75s" x="820" y="122"/>
+    <use href="#bloom" class="b" style="animation-delay:3.8s" x="992" y="44"/>
+  </g>
+</g>
+
+<!-- falling petals -->
+<g>
+  <use href="#petal" class="fall" x="900" y="60" style="animation-duration:9s;animation-delay:3s"/>
+  <use href="#petal" class="fall" x="820" y="120" style="animation-duration:11s;animation-delay:4.5s"/>
+  <use href="#petal" class="fall" x="960" y="90" style="animation-duration:10s;animation-delay:6s"/>
+  <use href="#petal" class="fall" x="760" y="140" style="animation-duration:12s;animation-delay:7.5s"/>
+  <use href="#petal" class="fall" x="870" y="170" style="animation-duration:9.5s;animation-delay:9s"/>
+  <use href="#petal" class="fall" x="700" y="40" style="animation-duration:13s;animation-delay:5.5s"/>
+  <use href="#petal" class="fall" x="990" y="150" style="animation-duration:10.5s;animation-delay:8s"/>
+</g>
+
+<!-- vertical kanji and seal, top-left -->
+<g class="fade" style="animation-delay:4.4s">
+  <text x="38" y="62" class="serif" font-size="34" fill="#1a1714">電</text>
+  <text x="38" y="100" class="serif" font-size="34" fill="#1a1714">子</text>
+  <rect x="40" y="114" width="30" height="30" rx="3" fill="#b8322a" filter="url(#seal)"/>
+  <text x="55" y="135" class="serif" font-size="18" fill="#ece8df" text-anchor="middle">墨</text>
+</g>
+
+<!-- subtitle -->
+<g class="fade" style="animation-delay:4.7s">
+  <text x="62" y="392" class="mono" font-size="13" letter-spacing="2.6" fill="#1a1714" font-weight="600">EDGE AI · EMBEDDED SYSTEMS · APPS · HPC</text>
+  <text x="62" y="416" class="mono" font-size="11.5" letter-spacing="1.6" fill="#5e574f">PRE-FINAL YEAR B.E. ECE · RAJALAKSHMI INSTITUTE OF TECHNOLOGY, CHENNAI</text>
+</g>
+</svg>

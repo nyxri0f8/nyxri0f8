@@ -1,4 +1,4 @@
-"""Render neon telemetry cards (stats, languages, activity) from the GitHub GraphQL API.
+"""Render sumi-ink telemetry cards (stats, languages, activity) from the GitHub GraphQL API.
 
 Replaces flaky public services (github-readme-stats, activity-graph). Runs in the
 snake workflow and writes SVGs into dist/, which is published to the `output` branch.
@@ -43,7 +43,10 @@ query($login: String!) {
 """
 
 FONT = "'JetBrains Mono','Fira Code','SF Mono',Consolas,'Liberation Mono',monospace"
-CYAN, MAGENTA, TEXT, DIM, BG = "#00f7ff", "#ff00e6", "#e6edf3", "#5c6f86", "#05070d"
+# sumi ink on washi paper, one vermilion seal colour (matches nyx.fitti.in)
+INK, RED, TEXT, DIM, BG = "#1a1714", "#b8322a", "#1a1714", "#8a8176", "#ece8df"
+CYAN, MAGENTA = INK, RED
+SHADES = [INK, RED, "#4a443d", "#d46a5c", "#7d756b", "#a89f93"]
 
 
 def fetch():
@@ -64,7 +67,7 @@ def chassis(w, h, title, inner):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <style>
   text {{ font-family: {FONT}; }}
-  .dim {{ font-size: 11px; letter-spacing: 1.5px; fill: {DIM}; }}
+  .dim {{ font-size: 11px; font-weight: 600; letter-spacing: 1.5px; fill: {DIM}; }}
   .in {{ opacity: 0; animation: in .6s ease-out forwards; }}
   @keyframes in {{ to {{ opacity: 1; }} }}
   .grow {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow 1s ease-out forwards; }}
@@ -72,12 +75,15 @@ def chassis(w, h, title, inner):
   .draw {{ stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw 2.2s ease-out forwards; }}
   @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
 </style>
-<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="8" fill="{BG}" stroke="{CYAN}" stroke-opacity=".28"/>
-<g stroke="{CYAN}" stroke-width="2.5" fill="none">
-  <path d="M1 22V1h21"/><path d="M{w - 22} 1h21v21"/><path d="M{w - 1} {h - 22}v21h-21"/><path d="M22 {h - 1}H1v-21"/>
-</g>
-<text x="22" y="30" class="dim">▸ {escape(title)}</text>
-<path d="M22 42H{w - 22}" stroke="{CYAN}" stroke-opacity=".18" stroke-dasharray="2 4"/>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="rough"><feTurbulence baseFrequency=".04 .6" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<rect x="0" y="0" width="{w}" height="{h}" rx="10" fill="{BG}"/>
+<rect x="0" y="0" width="{w}" height="{h}" rx="10" filter="url(#grain)"/>
+<rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="9" fill="none" stroke="{INK}" stroke-opacity=".22"/>
+<text x="22" y="30" class="dim">{escape(title)}</text>
+<rect x="{w - 40}" y="14" width="22" height="22" rx="3" fill="{RED}" filter="url(#rough)"/>
+<text x="{w - 29}" y="30" font-size="13" fill="{BG}" text-anchor="middle" style="font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">墨</text>
+<path d="M22 43 C {w*0.3:.0f} 39, {w*0.6:.0f} 46, {w - 22} 41" stroke="{INK}" stroke-opacity=".5" stroke-width="2" fill="none" filter="url(#rough)" class="draw"/>
 {inner}
 </svg>
 """
@@ -102,13 +108,13 @@ def stats_card(u):
         color = CYAN if i % 3 != 1 else MAGENTA
         tiles.append(
             f'<g class="in" style="animation-delay:{0.15 * i:.2f}s">'
-            f'<rect x="{x}" y="{y}" width="196" height="48" rx="4" fill="{color}" fill-opacity=".05" stroke="{color}" stroke-opacity=".3"/>'
+            f'<rect x="{x}" y="{y}" width="196" height="48" rx="4" fill="{INK}" fill-opacity=".04" stroke="{INK}" stroke-opacity=".14"/>'
             f'<rect x="{x}" y="{y + 10}" width="3" height="28" fill="{color}"/>'
             f'<text x="{x + 16}" y="{y + 19}" font-size="9.5" letter-spacing="1.5" fill="{DIM}">{label}</text>'
-            f'<text x="{x + 16}" y="{y + 39}" font-size="18" font-weight="700" fill="{TEXT}">{value:,}</text>'
+            f'<text x="{x + 16}" y="{y + 39}" font-size="18" font-weight="700" fill="{color}">{value:,}</text>'
             f"</g>"
         )
-    return chassis(450, 236, "TELEMETRY", "\n".join(tiles))
+    return chassis(450, 236, "STATS · 数", "\n".join(tiles))
 
 
 def langs_card(u):
@@ -123,19 +129,20 @@ def langs_card(u):
     top = sorted(totals.items(), key=lambda kv: -kv[1][0])[:6]
     total = sum(v[0] for _, v in top) or 1
     rows = []
-    for i, (name, (size, color)) in enumerate(top):
+    for i, (name, (size, _)) in enumerate(top):
+        color = SHADES[i % len(SHADES)]
         pct = size / total * 100
         y = 64 + i * 27
         bar = max(4, 250 * pct / 100)
         rows.append(
             f'<g class="in" style="animation-delay:{0.12 * i:.2f}s">'
             f'<text x="22" y="{y + 9}" font-size="12" fill="{TEXT}">{escape(name)}</text>'
-            f'<rect x="130" y="{y}" width="250" height="10" rx="2" fill="#0d1624"/>'
+            f'<rect x="130" y="{y}" width="250" height="10" rx="2" fill="#dcd6ca"/>'
             f'<rect class="grow" style="animation-delay:{0.12 * i + 0.2:.2f}s" x="130" y="{y}" width="{bar:.1f}" height="10" rx="2" fill="{color}"/>'
             f'<text x="428" y="{y + 9}" font-size="11" fill="{DIM}" text-anchor="end">{pct:.1f}%</text>'
             f"</g>"
         )
-    return chassis(450, 236, "LANGUAGE.MATRIX", "\n".join(rows))
+    return chassis(450, 236, "LANGUAGES · 言", "\n".join(rows))
 
 
 def activity_card(u, days=60):
@@ -158,7 +165,7 @@ def activity_card(u, days=60):
     for k in range(5):
         v = round(peak * k / 4)
         y = bottom - (bottom - top) * k / 4
-        grid.append(f'<path d="M{left} {y:.1f}H{right}" stroke="{CYAN}" stroke-opacity=".07"/>')
+        grid.append(f'<path d="M{left} {y:.1f}H{right}" stroke="{CYAN}" stroke-opacity=".1"/>')
         grid.append(f'<text x="{left - 10}" y="{y + 4:.1f}" font-size="10" fill="{DIM}" text-anchor="end">{v}</text>')
     for i in range(0, len(series), 10):
         x, _ = pts[i]
@@ -171,15 +178,15 @@ def activity_card(u, days=60):
     total = sum(counts)
     inner = f"""
 <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="{CYAN}" stop-opacity=".35"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
+  <stop offset="0" stop-color="{RED}" stop-opacity=".22"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>
 </linearGradient></defs>
-<text x="878" y="30" class="dim" text-anchor="end">{total} CONTRIBUTIONS · LAST {days} DAYS</text>
+<text x="846" y="30" class="dim" text-anchor="end">{total} CONTRIBUTIONS</text>
 {''.join(grid)}
 <polygon class="in" style="animation-delay:.6s" points="{area}" fill="url(#fill)"/>
 <polyline class="draw" points="{line}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-linejoin="round"/>
 <g class="in" style="animation-delay:1.6s">{dots}</g>
 """
-    return chassis(w, h, "ACTIVITY.WAVEFORM", inner)
+    return chassis(w, h, "LAST 60 DAYS · 歩", inner)
 
 
 def main():
