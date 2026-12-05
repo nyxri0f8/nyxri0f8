@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="236" viewBox="0 0 450 236">
+<style>
+  text { font-family: 'JetBrains Mono','Fira Code','SF Mono',Consolas,'Liberation Mono',monospace; }
+  .dim { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; fill: #8a8176; }
+  .in { opacity: 0; animation: in .6s ease-out forwards; }
+  @keyframes in { to { opacity: 1; } }
+  .grow { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow 1s ease-out forwards; }
+  @keyframes grow { to { transform: scaleX(1); } }
+  .draw { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw 2.2s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+</style>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="rough"><feTurbulence baseFrequency=".04 .6" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<rect x="0" y="0" width="450" height="236" rx="10" fill="#ece8df"/>
+<rect x="0" y="0" width="450" height="236" rx="10" filter="url(#grain)"/>
+<rect x="1.5" y="1.5" width="447" height="233" rx="9" fill="none" stroke="#1a1714" stroke-opacity=".22"/>
+<text x="22" y="30" class="dim">STATS · 数</text>
+<rect x="410" y="14" width="22" height="22" rx="3" fill="#b8322a" filter="url(#rough)"/>
+<text x="421" y="30" font-size="13" fill="#ece8df" text-anchor="middle" style="font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">墨</text>
+<path d="M22 43 C 135 39, 270 46, 428 41" stroke="#1a1714" stroke-opacity=".5" stroke-width="2" fill="none" filter="url(#rough)" class="draw"/>
+<g class="in" style="animation-delay:0.00s"><rect x="22" y="58" width="196" height="48" rx="4" fill="#1a1714" fill-opacity=".04" stroke="#1a1714" stroke-opacity=".14"/><rect x="22" y="68" width="3" height="28" fill="#1a1714"/><text x="38" y="77" font-size="9.5" letter-spacing="1.5" fill="#8a8176">CONTRIBUTIONS / YR</text><text x="38" y="97" font-size="18" font-weight="700" fill="#1a1714">110</text></g>
+<g class="in" style="animation-delay:0.15s"><rect x="228" y="58" width="196" height="48" rx="4" fill="#1a1714" fill-opacity=".04" stroke="#1a1714" stroke-opacity=".14"/><rect x="228" y="68" width="3" height="28" fill="#b8322a"/><text x="244" y="77" font-size="9.5" letter-spacing="1.5" fill="#8a8176">COMMITS</text><text x="244" y="97" font-size="18" font-weight="700" fill="#b8322a">81</text></g>
+<g class="in" style="animation-delay:0.30s"><rect x="22" y="116" width="196" height="48" rx="4" fill="#1a1714" fill-opacity=".04" stroke="#1a1714" stroke-opacity=".14"/><rect x="22" y="126" width="3" height="28" fill="#1a1714"/><text x="38" y="135" font-size="9.5" letter-spacing="1.5" fill="#8a8176">REPOSITORIES</text><text x="38" y="155" font-size="18" font-weight="700" fill="#1a1714">28</text></g>
+<g class="in" style="animation-delay:0.45s"><rect x="228" y="116" width="196" height="48" rx="4" fill="#1a1714" fill-opacity=".04" stroke="#1a1714" stroke-opacity=".14"/><rect x="228" y="126" width="3" height="28" fill="#1a1714"/><text x="244" y="135" font-size="9.5" letter-spacing="1.5" fill="#8a8176">ACTIVE DAYS / YR</text><text x="244" y="155" font-size="18" font-weight="700" fill="#1a1714">26</text></g>
+<g class="in" style="animation-delay:0.60s"><rect x="22" y="174" width="196" height="48" rx="4" fill="#1a1714" fill-opacity=".04" stroke="#1a1714" stroke-opacity=".14"/><rect x="22" y="184" width="3" height="28" fill="#b8322a"/><text x="38" y="193" font-size="9.5" letter-spacing="1.5" fill="#8a8176">LANGUAGES</text><text x="38" y="213" font-size="18" font-weight="700" fill="#b8322a">20</text></g>
+<g class="in" style="animation-delay:0.75s"><rect x="228" y="174" width="196" height="48" rx="4" fill="#1a1714" fill-opacity=".04" stroke="#1a1714" stroke-opacity=".14"/><rect x="228" y="184" width="3" height="28" fill="#1a1714"/><text x="244" y="193" font-size="9.5" letter-spacing="1.5" fill="#8a8176">PEAK DAY</text><text x="244" y="213" font-size="18" font-weight="700" fill="#1a1714">16</text></g>
+</svg>
