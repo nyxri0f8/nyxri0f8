@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250">
+<style>
+  text { font-family: 'JetBrains Mono','Fira Code','SF Mono',Consolas,'Liberation Mono',monospace; }
+  .dim { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; fill: #8a8176; }
+  .in { opacity: 0; animation: in .6s ease-out forwards; }
+  @keyframes in { to { opacity: 1; } }
+  .grow { transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: grow 1s ease-out forwards; }
+  @keyframes grow { to { transform: scaleX(1); } }
+  .draw { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: draw 2.2s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+</style>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="rough"><feTurbulence baseFrequency=".04 .6" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+<rect x="0" y="0" width="900" height="250" rx="10" fill="#ece8df"/>
+<rect x="0" y="0" width="900" height="250" rx="10" filter="url(#grain)"/>
+<rect x="1.5" y="1.5" width="897" height="247" rx="9" fill="none" stroke="#1a1714" stroke-opacity=".22"/>
+<text x="22" y="30" class="dim">LAST 60 DAYS · 歩</text>
+<rect x="860" y="14" width="22" height="22" rx="3" fill="#b8322a" filter="url(#rough)"/>
+<text x="871" y="30" font-size="13" fill="#ece8df" text-anchor="middle" style="font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">墨</text>
+<path d="M22 43 C 270 39, 540 46, 878 41" stroke="#1a1714" stroke-opacity=".5" stroke-width="2" fill="none" filter="url(#rough)" class="draw"/>
+
+<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#b8322a" stop-opacity=".22"/><stop offset="1" stop-color="#1a1714" stop-opacity="0"/>
+</linearGradient></defs>
+<text x="846" y="30" class="dim" text-anchor="end">16 CONTRIBUTIONS</text>
+<path d="M50 212.0H878" stroke="#1a1714" stroke-opacity=".1"/><text x="40" y="216.0" font-size="10" fill="#8a8176" text-anchor="end">0</text><path d="M50 174.5H878" stroke="#1a1714" stroke-opacity=".1"/><text x="40" y="178.5" font-size="10" fill="#8a8176" text-anchor="end">2</text><path d="M50 137.0H878" stroke="#1a1714" stroke-opacity=".1"/><text x="40" y="141.0" font-size="10" fill="#8a8176" text-anchor="end">4</text><path d="M50 99.5H878" stroke="#1a1714" stroke-opacity=".1"/><text x="40" y="103.5" font-size="10" fill="#8a8176" text-anchor="end">5</text><path d="M50 62.0H878" stroke="#1a1714" stroke-opacity=".1"/><text x="40" y="66.0" font-size="10" fill="#8a8176" text-anchor="end">7</text><text x="50.0" y="232" font-size="10" fill="#8a8176" text-anchor="middle">14 OCT</text><text x="190.3" y="232" font-size="10" fill="#8a8176" text-anchor="middle">24 OCT</text><text x="330.7" y="232" font-size="10" fill="#8a8176" text-anchor="middle">03 NOV</text><text x="471.0" y="232" font-size="10" fill="#8a8176" text-anchor="middle">13 NOV</text><text x="611.4" y="232" font-size="10" fill="#8a8176" text-anchor="middle">23 NOV</text><text x="751.7" y="232" font-size="10" fill="#8a8176" text-anchor="middle">03 DEC</text>
+<polygon class="in" style="animation-delay:.6s" points="50,212 50.0,190.6 64.0,212.0 78.1,212.0 92.1,212.0 106.1,212.0 120.2,212.0 134.2,212.0 148.2,212.0 162.3,190.6 176.3,212.0 190.3,147.7 204.4,212.0 218.4,212.0 232.4,169.1 246.5,212.0 260.5,212.0 274.5,212.0 288.6,212.0 302.6,212.0 316.6,212.0 330.7,212.0 344.7,212.0 358.7,212.0 372.8,212.0 386.8,212.0 400.8,212.0 414.9,212.0 428.9,212.0 442.9,212.0 457.0,212.0 471.0,212.0 485.1,212.0 499.1,212.0 513.1,212.0 527.2,212.0 541.2,212.0 555.2,212.0 569.3,212.0 583.3,212.0 597.3,212.0 611.4,212.0 625.4,212.0 639.4,212.0 653.5,212.0 667.5,212.0 681.5,212.0 695.6,212.0 709.6,212.0 723.6,212.0 737.7,190.6 751.7,62.0 765.7,212.0 779.8,190.6 793.8,212.0 807.8,212.0 821.9,212.0 835.9,212.0 849.9,212.0 864.0,212.0 878.0,212.0 878,212" fill="url(#fill)"/>
+<polyline class="draw" points="50.0,190.6 64.0,212.0 78.1,212.0 92.1,212.0 106.1,212.0 120.2,212.0 134.2,212.0 148.2,212.0 162.3,190.6 176.3,212.0 190.3,147.7 204.4,212.0 218.4,212.0 232.4,169.1 246.5,212.0 260.5,212.0 274.5,212.0 288.6,212.0 302.6,212.0 316.6,212.0 330.7,212.0 344.7,212.0 358.7,212.0 372.8,212.0 386.8,212.0 400.8,212.0 414.9,212.0 428.9,212.0 442.9,212.0 457.0,212.0 471.0,212.0 485.1,212.0 499.1,212.0 513.1,212.0 527.2,212.0 541.2,212.0 555.2,212.0 569.3,212.0 583.3,212.0 597.3,212.0 611.4,212.0 625.4,212.0 639.4,212.0 653.5,212.0 667.5,212.0 681.5,212.0 695.6,212.0 709.6,212.0 723.6,212.0 737.7,190.6 751.7,62.0 765.7,212.0 779.8,190.6 793.8,212.0 807.8,212.0 821.9,212.0 835.9,212.0 849.9,212.0 864.0,212.0 878.0,212.0" fill="none" stroke="#1a1714" stroke-width="2" stroke-linejoin="round"/>
+<g class="in" style="animation-delay:1.6s"><circle cx="50.0" cy="190.6" r="2.6" fill="#b8322a"/><circle cx="162.3" cy="190.6" r="2.6" fill="#b8322a"/><circle cx="190.3" cy="147.7" r="2.6" fill="#b8322a"/><circle cx="232.4" cy="169.1" r="2.6" fill="#b8322a"/><circle cx="737.7" cy="190.6" r="2.6" fill="#b8322a"/><circle cx="751.7" cy="62.0" r="2.6" fill="#b8322a"/><circle cx="779.8" cy="190.6" r="2.6" fill="#b8322a"/></g>
+
+</svg>
